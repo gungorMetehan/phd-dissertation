@@ -2,4 +2,24 @@
 phD Dissertation
 
 
-Simulation Data Generation (5 Datasets) → Generation of Incomplete Datasets under MCAR, MAR, and MNAR Missing Data Mechanisms → Conducting DIF Analyses → Building the Decision Tree Model → Building the Random Forest Model → Joint Interpretation of the Results
+🧪 Simulation Data Generation (5 Datasets)
+
+   ↓
+   
+📉 Generation of Datasets under MCAR, MAR, and MNAR Missing Data Mechanisms
+
+   ↓
+   
+🔍 DIF Analyses
+
+   ↓
+   
+🌳 Decision Tree Model Development
+
+   ↓
+   
+🌲 Random Forest Model Development
+
+   ↓
+   
+📊 Joint Interpretation of the Results

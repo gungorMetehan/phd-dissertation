@@ -1,5 +1,5 @@
 # Maddenin DMF'li İşaretlenme Oranlarının Görselleştirilmesi
-## Tezde Grafik 1 - 2 - 3 - 4 - 5 - 6 - 7 olarak isimlendirilmiştir.
+## Tezde Grafik 1 - 7 olarak isimlendirilmiştir.
 
 # Gerekli paketlerin çalıştırılması
 library(dplyr)
@@ -142,7 +142,7 @@ print(grafik_lord_c)
 
 
 # DMF İstatistiklerinin Görselleştirilmesi
-## Tezde Grafik 8 - 9 - 10 - 11 - 12 - 13 olarak isimlendirilmiştir.
+## Tezde Grafik 8 - 13 olarak isimlendirilmiştir.
 
 # Gerekli paketlerin çalıştırılması
 library(dplyr)
@@ -236,7 +236,7 @@ istatistik_grafigi <- function(istatistik, y_basligi) {
 }
 
 
-# 1. Angoff'un DMG Yöntemi — TID_meanDist (Grafik 8)
+# 8. Angoff'un DMG Yöntemi — TID_meanDist (Grafik 8)
 grafik_angoff_uzaklik <- istatistik_grafigi(
   TID_meanDist,
   "Ortalama Angoff Uzaklık Değerleri"
@@ -244,7 +244,7 @@ grafik_angoff_uzaklik <- istatistik_grafigi(
 
 print(grafik_angoff_uzaklik)
 
-# 2. Lojistik Regresyon Yöntemi — LR_meanLogistik (Grafik 9)
+# 9. Lojistik Regresyon Yöntemi — LR_meanLogistik (Grafik 9)
 grafik_lr_logistik <- istatistik_grafigi(
   LR_meanLogistik,
   "Ortalama Logistik Değerleri"
@@ -252,7 +252,7 @@ grafik_lr_logistik <- istatistik_grafigi(
 
 print(grafik_lr_logistik)
 
-# 3. Lojistik Regresyon Yöntemi — LR_meanDeltaR2 (Grafik 10)
+# 10. Lojistik Regresyon Yöntemi — LR_meanDeltaR2 (Grafik 10)
 grafik_lr_delta_r2 <- istatistik_grafigi(
   LR_meanDeltaR2,
   "Ortalama ΔR² Değerleri"
@@ -260,7 +260,7 @@ grafik_lr_delta_r2 <- istatistik_grafigi(
 
 print(grafik_lr_delta_r2)
 
-# 4. Mantel-Haenszel Yöntemi — MH_meanMH (Grafik 11)
+# 11. Mantel-Haenszel Yöntemi — MH_meanMH (Grafik 11)
 grafik_mh_ortalama <- istatistik_grafigi(
   MH_meanMH,
   "Ortalama MH Değerleri"
@@ -268,7 +268,7 @@ grafik_mh_ortalama <- istatistik_grafigi(
 
 print(grafik_mh_ortalama)
 
-# 5. Lord’un Ki-Karesi Yöntemi — Lord_meanLordChi (Grafik 12)
+# 12. Lord’un Ki-Karesi Yöntemi — Lord_meanLordChi (Grafik 12)
 grafik_lord_ki_kare <- istatistik_grafigi(
   Lord_meanLordChi,
   "Ortalama Ki-Kare Değerleri"
@@ -276,7 +276,7 @@ grafik_lord_ki_kare <- istatistik_grafigi(
 
 print(grafik_lord_ki_kare)
 
-# 6. Lord’un Ki-Karesi Yöntemi — Lord_meanDeltaLord (Grafik 13)
+# 13. Lord’un Ki-Karesi Yöntemi — Lord_meanDeltaLord (Grafik 13)
 grafik_lord_delta <- istatistik_grafigi(
   Lord_meanDeltaLord,
   "Ortalama Delta Lord Değerleri"

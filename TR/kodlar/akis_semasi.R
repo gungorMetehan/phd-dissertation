@@ -4,9 +4,9 @@ library(ggplot2)
 library(grid)
 
 # 1. Renk Paleti
-renk_lacivert <- rgb(23, 53, 74, maxColorValue = 255)    # #17354A
-renk_mor      <- rgb(149, 78, 155, maxColorValue = 255)  # #954E9B
-renk_sari     <- rgb(255, 166, 0, maxColorValue = 255)   # #FFA600
+renk_lacivert <- "#003F5C"
+renk_mor      <- "#954E9B"
+renk_sari     <- "#FFA600"
 
 # 2. Yuvarlatılmış Köşeli Kutu Üretici Fonksiyon
 yuvarlak_kutu <- function(cx, cy, w, h, r = 0.08, n = 16) {

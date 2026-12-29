@@ -5,8 +5,8 @@ library(grid)
 
 # 1. Renk Paleti
 renk_lacivert <- "#003F5C"
-renk_mercan  <- "#FF6B59"
-renk_altin   <- "#FFA600"
+renk_mercan   <- "#FF6B59"
+renk_altin    <- "#FFA600"
 
 # 2. Yuvarlatılmış Köşeli Kutu Üretecek Olan Fonksiyon
 yuvarlak_kutu <- function(cx, cy, w = 1.24, h = 0.96, r = 0.13, n = 20) {

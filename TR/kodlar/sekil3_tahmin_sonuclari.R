@@ -110,9 +110,9 @@ sekil3 <- ggplot() +
   ) +
   scale_fill_manual(
     values = c(
-      "TSK" = rgb(23, 53, 74, maxColorValue = 255),   # #17354A
-      "SK"  = rgb(149, 78, 155, maxColorValue = 255), # #954E9B
-      "SOK" = rgb(255, 166, 0, maxColorValue = 255)   # #FFA600
+      "SK"  = "#003F5C",
+      "TSK" = "#954E9B",
+      "SOK" = "#FFA600"
     )
   ) +
   scale_linetype_manual(

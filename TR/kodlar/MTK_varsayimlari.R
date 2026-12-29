@@ -3,26 +3,27 @@
 ## 250 x 20 Veri Seti
 
 ### 0. Veri Uretimi
-install.packages("psych")
-library(psych) # 2PL veri üretimi, AFA 
+# install.packages("psych")
+library(psych) # 2PL veri üretimi, AFA
 set.seed(12345)
 
 #### 250 satır 20 maddelik veri seti üretilmesi
-data_250x20 <- sim.irt(nvar = 20, n = 250, low = -2, high = 2,
-                       a = runif(20, 0.8, 2.5),
-                       c = 0, z = 1, d = NULL, mu = 0, sd = 1,
-                       mod = "logistic", theta = NULL)
+data_250x20 <- sim.irt(
+  nvar = 20, n = 250, low = -2, high = 2,
+  a = runif(20, 0.8, 2.5),
+  c = 0, z = 1, d = NULL, mu = 0, sd = 1,
+  mod = "logistic", theta = NULL
+)
 
 df1 <- as.data.frame(data_250x20$items)
 df1
 
 ### 1. Boyutluluk (Tek Boyutluluk)
-
 fa.parallel(df1, fa = "fa", n.iter = 100) # Paralel Analiz
 fa_result1 <- fa(df1, nfactors = 1, fm = "ml", rotate = "none")
 print(fa_result1)
 
-######################################## 
+########################################
 # Tezdeki Grafik
 ########################################
 
@@ -88,9 +89,9 @@ parallel_scree_plot <- function(plot_data) {
     scale_colour_manual(
       name = "Veri Türü",
       values = c(
-        "Gerçek Veri" = rgb(23, 53, 74, maxColorValue = 255),           # #17354A
-        "Simüle Edilmiş Veri" = rgb(255, 107, 89, maxColorValue = 255), # #FF6B59
-        "Yeniden Örneklenmiş Veri" = "#6C757D"
+        "Gerçek Veri" = "#003F5C",
+        "Simüle Edilmiş Veri" = "#FFA600",
+        "Yeniden Örneklenmiş Veri" = "#954E9B"
       )
     ) +
     scale_linetype_manual(
@@ -112,13 +113,16 @@ parallel_scree_plot <- function(plot_data) {
     ) +
     theme_bw(base_size = 13, base_family = "AvantGarde") +
     theme(
+      panel.grid.major = element_line(colour = "#E5E5E5", linewidth = 0.4),
       panel.grid.minor = element_blank(),
-      panel.grid.major = element_blank(),
+      panel.border = element_blank(),
+      axis.line = element_line(colour = "#E5E5E5", linewidth = 0.5),
+      axis.ticks = element_line(colour = "#E5E5E5"),
       axis.title.x = element_text(face = "bold", margin = margin(t = 10)),
       axis.title.y = element_text(face = "bold", margin = margin(r = 10)),
       axis.text.x = element_text(size = 7.5),
       axis.text.y = element_text(size = 7.5),
-      strip.background = element_rect(fill = "grey90", colour = "black"),
+      strip.background = element_rect(fill = "#E5E5E5", colour = "#E5E5E5"),
       strip.text = element_text(face = "bold", size = 11),
       legend.position = "bottom",
       legend.direction = "horizontal",
@@ -626,3 +630,5 @@ fit5 <- itemfit(model2pl_5)
 #### Uyum problemi olan maddeler
 bad_items5 <- subset(fit5, p.S_X2 <= 0.05)
 bad_items5
+
+##### Not. Tüm grafikler 800x600 boyutlarında dışa aktarılmıştır.

@@ -35,6 +35,7 @@ str(veri)
 
 # Yedi grafik için ortak şablon hazırlanması
 isaretlenme_grafigi <- function(oran, y_basligi) {
+  
   ggplot(
     veri,
     aes(
@@ -42,66 +43,162 @@ isaretlenme_grafigi <- function(oran, y_basligi) {
       y = {{ oran }},
       colour = Yontem,
       linetype = Yontem,
+      shape = Yontem,
       group = Yontem
     )
   ) +
-    geom_line(linewidth = 0.8) +
-    geom_point(size = 2) +
+    
+    # Çizgiler ve noktalar
+    geom_line(
+      linewidth = 1.25,
+      alpha = 1
+    ) +
+    
+    geom_point(
+      size = 2.5,
+      alpha = 1
+    ) +
+    
+    # Panel düzeni
     facet_grid(missing_rate ~ mechanism) +
+    
+    # X ekseni
     scale_x_continuous(
       breaks = orneklem_buyuklukleri
     ) +
+    
+    # Y ekseni
     scale_y_continuous(
       limits = c(0, 100),
       breaks = seq(0, 100, 20),
       expand = expansion(mult = 0.03)
     ) +
+    
+    # Renk paleti
     scale_colour_manual(
       name = "Atama Yöntemi",
       values = c(
-        "ÇDA" = "#F8766D",
-        "OA"  = "#7CAE00",
-        "RA"  = "#00BFC4",
-        "SA"  = "#C77CFF"
+        "ÇDA" = "#003F5C",
+        "OA"  = "#954E9B",
+        "RA"  = "#FF6B59",
+        "SA"  = "#FFA600"
       )
     ) +
+    
+    # Çizgi tipleri
     scale_linetype_manual(
       name = "Atama Yöntemi",
       values = c(
         "ÇDA" = "solid",
-        "OA"  = "solid",
-        "RA"  = "solid",
-        "SA"  = "dashed"
+        "OA"  = "dotdash",
+        "RA"  = "twodash",
+        "SA"  = "longdash"
       )
     ) +
+    
+    # Nokta şekilleri
+    scale_shape_manual(
+      name = "Atama Yöntemi",
+      values = c(
+        "ÇDA" = 15,
+        "OA"  = 16,
+        "RA"  = 15,
+        "SA"  = 16
+      )
+    ) +
+    
+    # Eksen başlıkları
     labs(
       x = "Örneklem Büyüklüğü",
       y = y_basligi
     ) +
-    theme_bw(base_size = 13, base_family = "AvantGarde") +
+    
+    # Genel tema
+    theme_bw(
+      base_size = 13,
+      base_family = "AvantGarde"
+    ) +
+    
     theme(
+      
+      # Izgara çizgileri
       panel.grid.minor = element_blank(),
-      panel.grid.major = element_line(colour = "grey90", linewidth = 0.3),
+      panel.grid.major.x = element_blank(),
       
-      axis.title.x = element_text(face = "bold", margin = margin(t = 10)),
-      axis.title.y = element_text(face = "bold", margin = margin(r = 10)),
-      axis.text.x = element_text(size = 7.5),
-      axis.text.y = element_text(size = 7.5),
+      panel.grid.major.y = element_line(
+        colour = "#E5E5E5",
+        linewidth = 0.3
+      ),
       
-      strip.background = element_rect(fill = "grey90", colour = "black"),
-      strip.text = element_text(face = "bold", size = 11),
+      # Panel çerçeveleri
+      panel.border = element_rect(
+        colour = "black",
+        linewidth = 0.6
+      ),
       
+      # Eksen başlıkları
+      axis.title.x = element_text(
+        face = "bold",
+        margin = margin(t = 10)
+      ),
+      
+      axis.title.y = element_text(
+        face = "bold",
+        margin = margin(r = 10)
+      ),
+      
+      # Eksen değerleri
+      axis.text.x = element_text(
+        size = 8,
+        colour = "black"
+      ),
+      
+      axis.text.y = element_text(
+        size = 9,
+        colour = "black"
+      ),
+      
+      # Panel başlıklarının arka planı
+      strip.background = element_rect(
+        fill = "#E5E5E5",
+        colour = "black"
+      ),
+      
+      # Panel başlıklarının yazı biçimi
+      strip.text = element_text(
+        face = "bold",
+        size = 11,
+        colour = "black"
+      ),
+      
+      # Paneller arasındaki boşluk
+      panel.spacing = grid::unit(0.8, "lines"),
+      
+      # Lejant düzeni
       legend.position = "bottom",
       legend.direction = "horizontal",
-      legend.title = element_text(face = "bold", size = 11),
-      legend.text = element_text(size = 10)
+      
+      legend.title = element_text(
+        face = "bold",
+        size = 11
+      ),
+      
+      legend.text = element_text(
+        size = 10,
+        colour = "black"
+      ),
+      
+      legend.key.width = grid::unit(1.5, "cm"),
+      legend.key.height = grid::unit(0.5, "cm"),
+      legend.margin = margin(t = 3)
     )
 }
 
+
 # Y ekseni başlıklarının hazırlanması
 baslik_dmf <- "Maddenin DMF’li İşaretlenme Oranı (%)"
-baslik_c   <- "Maddenin C Düzeyinde DMF’li İşaretlenme Oranı (%)"
-baslik_bc  <- "Maddenin B veya C Düzeyinde DMF’li İşaretlenme Oranı (%)"
+baslik_c <- "Maddenin C Düzeyinde DMF’li İşaretlenme Oranı (%)"
+baslik_bc <- "Maddenin B veya C Düzeyinde DMF’li İşaretlenme Oranı (%)"
 
 
 # 1. Angoff'un DMG Yöntemi — TID (Grafik 1)
@@ -135,7 +232,6 @@ grafik_lord_bc <- isaretlenme_grafigi(Lord_BC, baslik_bc)
 print(grafik_lord_bc)
 
 # 7. Lord’un Ki-Karesi Yöntemi — C Düzeyi DMF (Grafik 7)
-
 grafik_lord_c <- isaretlenme_grafigi(Lord_C, baslik_c)
 
 print(grafik_lord_c)
@@ -177,6 +273,7 @@ veri <- results_data %>%
 
 # Altı grafik için ortak şablon hazırlanması
 istatistik_grafigi <- function(istatistik, y_basligi) {
+  
   ggplot(
     veri,
     aes(
@@ -184,54 +281,152 @@ istatistik_grafigi <- function(istatistik, y_basligi) {
       y = {{ istatistik }},
       colour = Yontem,
       linetype = Yontem,
+      shape = Yontem,
       group = Yontem
     )
   ) +
-    geom_line(linewidth = 0.8) +
-    geom_point(size = 2) +
+    
+    # Çizgiler ve noktalar
+    geom_line(
+      linewidth = 1.25,
+      alpha = 1
+    ) +
+    
+    geom_point(
+      size = 2.5,
+      alpha = 1
+    ) +
+    
+    # Panel düzeni
     facet_grid(missing_rate ~ mechanism) +
+    
+    # X ekseni
     scale_x_continuous(
       breaks = orneklem_buyuklukleri
     ) +
+    
+    # Y ekseni
+    scale_y_continuous(
+      expand = expansion(mult = 0.03)
+    ) +
+    
+    # Renk paleti
     scale_colour_manual(
       name = "Atama Yöntemi",
       values = c(
-        "ÇDA" = "#F8766D",
-        "OA"  = "#7CAE00",
-        "RA"  = "#00BFC4",
-        "SA"  = "#C77CFF"
+        "ÇDA" = "#003F5C",
+        "OA"  = "#954E9B",
+        "RA"  = "#FF6B59",
+        "SA"  = "#FFA600"
       )
     ) +
+    
+    # Çizgi tipleri
     scale_linetype_manual(
       name = "Atama Yöntemi",
       values = c(
         "ÇDA" = "solid",
-        "OA"  = "solid",
-        "RA"  = "solid",
-        "SA"  = "dashed"
+        "OA"  = "dotdash",
+        "RA"  = "twodash",
+        "SA"  = "longdash"
       )
     ) +
+    
+    # Nokta şekilleri
+    scale_shape_manual(
+      name = "Atama Yöntemi",
+      values = c(
+        "ÇDA" = 15,
+        "OA"  = 16,
+        "RA"  = 15,
+        "SA"  = 16
+      )
+    ) +
+    
+    # Eksen başlıkları
     labs(
       x = "Örneklem Büyüklüğü",
       y = y_basligi
     ) +
-    theme_bw(base_size = 13, base_family = "AvantGarde") +
+    
+    # Genel tema
+    theme_bw(
+      base_size = 13,
+      base_family = "AvantGarde"
+    ) +
+    
     theme(
+      
+      # Izgara çizgileri
       panel.grid.minor = element_blank(),
-      panel.grid.major = element_line(colour = "grey90", linewidth = 0.3),
+      panel.grid.major.x = element_blank(),
       
-      axis.title.x = element_text(face = "bold", margin = margin(t = 10)),
-      axis.title.y = element_text(face = "bold", margin = margin(r = 10)),
-      axis.text.x = element_text(size = 7.5),
-      axis.text.y = element_text(size = 7.5),
+      panel.grid.major.y = element_line(
+        colour = "#E5E5E5",
+        linewidth = 0.3
+      ),
       
-      strip.background = element_rect(fill = "grey90", colour = "black"),
-      strip.text = element_text(face = "bold", size = 11),
+      # Panel çerçeveleri
+      panel.border = element_rect(
+        colour = "black",
+        linewidth = 0.6
+      ),
       
+      # Eksen başlıkları
+      axis.title.x = element_text(
+        face = "bold",
+        margin = margin(t = 10)
+      ),
+      
+      axis.title.y = element_text(
+        face = "bold",
+        margin = margin(r = 10)
+      ),
+      
+      # Eksen değerleri
+      axis.text.x = element_text(
+        size = 8,
+        colour = "black"
+      ),
+      
+      axis.text.y = element_text(
+        size = 9,
+        colour = "black"
+      ),
+      
+      # Panel başlıklarının arka planı
+      strip.background = element_rect(
+        fill = "#E5E5E5",
+        colour = "black"
+      ),
+      
+      # Panel başlıklarının yazı biçimi
+      strip.text = element_text(
+        face = "bold",
+        size = 11,
+        colour = "black"
+      ),
+      
+      # Paneller arasındaki boşluk
+      panel.spacing = grid::unit(0.8, "lines"),
+      
+      # Lejant düzeni
       legend.position = "bottom",
       legend.direction = "horizontal",
-      legend.title = element_text(face = "bold", size = 11),
-      legend.text = element_text(size = 10)
+      
+      legend.title = element_text(
+        face = "bold",
+        size = 11
+      ),
+      
+      legend.text = element_text(
+        size = 10,
+        colour = "black"
+      ),
+      
+      legend.key.width = grid::unit(1.5, "cm"),
+      legend.key.height = grid::unit(0.5, "cm"),
+      legend.margin = margin(t = 3)
     )
 }
 

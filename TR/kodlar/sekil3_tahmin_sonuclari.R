@@ -1,4 +1,4 @@
-# Tezdeki Şekil 3'ün Çizdirilmesi
+# Tezdeki Şekil 4'ün Çizdirilmesi
 library(ggplot2) # gerekli paketin çalıştırılması
 
 # 1. Kart Verileri (Doğru ve Yanlış Tahminlenen Sınıflar)
@@ -71,7 +71,7 @@ hatali_df$bx <- hatali_df$cx + 0.34
 hatali_df$by <- hatali_df$cy + 0.23
 
 # 3. Grafiği Çizdirme
-sekil3 <- ggplot() +
+sekil4 <- ggplot() +
   geom_polygon(
     data = poly_df,
     aes(
@@ -134,4 +134,6 @@ sekil3 <- ggplot() +
     legend.position = "none"
   )
 
-print(sekil3)
+print(sekil4)
+
+# 800 x 600 boyutlarında dışa aktarılmıştır.

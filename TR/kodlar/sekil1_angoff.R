@@ -5,8 +5,8 @@ library(grid)
 
 # 1. Renk Paleti
 renk_lacivert <- "#003F5C"
-renk_mercan   <- "#FF6B59"
-renk_altin    <- "#FFA600"
+renk_mercan  <- "#FF6B59"
+renk_altin   <- "#FFA600"
 
 # 2. Yuvarlatılmış Köşeli Kutu Üretecek Olan Fonksiyon
 yuvarlak_kutu <- function(cx, cy, w = 1.24, h = 0.96, r = 0.13, n = 20) {
@@ -42,7 +42,7 @@ adimlar <- data.frame(
   cx = c(x_konum[1], x_konum[2], x_konum[3], x_konum[3], x_konum[2], x_konum[1]),
   cy = c(y_ust, y_ust, y_ust, y_alt, y_alt, y_alt),
   metin = c(
-    "İlgilenilen madde için\nodak ve referans\ngrubundaki madde\ngüçlüklerini hesapla",
+    "Her bir madde için\nodak ve referans\ngrubundaki madde\ngüçlüklerini hesapla",
     "Madde güçlük indekslerini\nters kümülatif normal\ndağılım dönüşümüyle\n(probit) z-puanlarına\ndönüştür",
     "Elde edilen z-puanlarını\nstandartlaştırılmış değerlere\ndönüştür:",
     "İki grup için elde edilen\n\u0394 değerleri için bir\nsaçılım grafiği oluştur",

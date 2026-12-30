@@ -1,4 +1,4 @@
-# Şekil 2 - Karar Ağacı Diyagramının Çizimi
+# Şekil 3 - Karar Ağacı Diyagramının Çizimi
 
 ## simülasyon çıktılarının df nesnesine kaydedilmesi
 df <- results_data
@@ -330,7 +330,7 @@ edges$y_end <- edges$y +
 # 6. GGPLOT2 İLE ÇİZİM
 # --------------------------------------------------
 
-sekil2 <- ggplot() +
+sekil3 <- ggplot() +
   
   # bağlantı çizgileri
   geom_segment(
@@ -447,4 +447,4 @@ sekil2 <- ggplot() +
   )
 
 ## grafiği göster (1280 x 720 uygun genişlik ve yüksekliktir)
-print(sekil2)
+print(sekil3)

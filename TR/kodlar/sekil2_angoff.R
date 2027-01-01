@@ -1,4 +1,4 @@
-# Tezdeki Şekil 1'in Çizdirilmesi
+# Tezdeki Şekil 2'nin Çizdirilmesi
 
 library(ggplot2)
 library(grid)
@@ -93,7 +93,7 @@ oklar <- data.frame(
 )
 
 # 5. Diyagramı Çizdirme
-p_sekil1 <- ggplot() +
+sekil2_angoff <- ggplot() +
   # Gölge
   geom_polygon(
     data = golge_df,
@@ -162,4 +162,4 @@ p_sekil1 <- ggplot() +
     plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(p_sekil1)
+print(sekil2_angoff)

@@ -6,7 +6,7 @@ renk_pembe  <- "#dd4d88"  # SK'ye geçiş: X -> R_Y oku
 renk_mercan <- "#ff6b59"  # SOK'ye geçiş: Y -> R_Y kıvrımlı oku
 renk_gri    <- "#e5e5e5"  # Panel başlık şeridi ve çerçeve
 
-# Panel sırası (Türkçe kısaltmalarla)
+# Panel sırası
 paneller <- c("(a) TSK", "(b) SK", "(c) SOK")
 
 # Düğüm koordinatları
@@ -21,7 +21,7 @@ nodes$x <- ifelse(nodes$var == "X", 0, 1)
 nodes$y <- ifelse(nodes$var %in% c("X", "Y"), 1,
                   ifelse(nodes$var == "Ystar", 0, -1))
 
-# Etiketler (R plotmath formatında)
+# Etiketler
 nodes$label <- ifelse(nodes$var == "X", "X",
                       ifelse(nodes$var == "Y", "Y",
                              ifelse(nodes$var == "Ystar", "Y^'*'", "R[Y]")))
@@ -47,7 +47,7 @@ edges <- do.call(rbind, lapply(paneller, function(p) {
   d
 }))
 
-# SK ve SOK için eklenen çapraz X -> R_Y oku (#dd4d88)
+# SK ve SOK için eklenen çapraz X -> R_Y oku
 sk_edge <- data.frame(
   x     = c(0.04, 0.04),
   y     = c(0.92, 0.92),
@@ -61,7 +61,7 @@ sk_edge <- data.frame(
 edges <- rbind(edges, sk_edge)
 edges$panel <- factor(edges$panel, levels = paneller)
 
-# SOK için eklenen sağdan kıvrımlı Y -> R_Y oku (#ff6b59)
+# SOK için eklenen sağdan kıvrımlı Y -> R_Y oku
 sok_curve <- data.frame(
   x     = 1.07,
   y     = 0.94,
@@ -71,7 +71,7 @@ sok_curve <- data.frame(
 )
 
 # Grafik
-p <- ggplot() +
+sekil1 <- ggplot() +
   # Düz oklar
   geom_segment(
     data = edges,
@@ -80,7 +80,7 @@ p <- ggplot() +
     arrow = arrow(length = unit(2.6, "mm"), type = "closed", angle = 24),
     show.legend = FALSE
   ) +
-  # SOK kıvrımlı ok (negatif curvature sağa doğru kavis verir)
+  # SOK kıvrımlı ok
   geom_curve(
     data = sok_curve,
     aes(x = x, y = y, xend = xend, yend = yend),
@@ -142,4 +142,4 @@ p <- ggplot() +
     plot.margin = margin(10, 12, 10, 12)
   )
 
-print(p)
+print(sekil1)

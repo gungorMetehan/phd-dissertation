@@ -1,4 +1,4 @@
-# Tezdeki Şekil 3'ün Çizdirilmesi (Lord'un Ki-Karesi ile DMF)
+# Tezdeki Şekil 5'in Çizdirilmesi (Lord'un Ki-Karesi ile DMF)
 
 library(ggplot2)
 library(grid)
@@ -88,7 +88,7 @@ oklar <- data.frame(
 )
 
 # 5. Diyagramı Çizdirme
-sekil3_lord <- ggplot() +
+sekil5_lord <- ggplot() +
   # Gölge
   geom_polygon(
     data = golge_df,
@@ -157,4 +157,4 @@ sekil3_lord <- ggplot() +
     plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(sekil3_lord)
+print(sekil5_lord) #800x600

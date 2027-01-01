@@ -1,4 +1,4 @@
-# Tezdeki Şekil 2'nin Çizdirilmesi (Lojistik Regresyon ile DMF)
+# Tezdeki Şekil 3'ün Çizdirilmesi (Lojistik Regresyon ile DMF)
 
 library(ggplot2)
 library(grid)
@@ -100,7 +100,7 @@ oklar <- data.frame(
 )
 
 # 5. Diyagramı Çizdirme
-sekil2_lr <- ggplot() +
+sekil3_lr <- ggplot() +
   # Gölge
   geom_polygon(
     data = golge_df,
@@ -168,4 +168,4 @@ sekil2_lr <- ggplot() +
     plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(sekil2_lr)
+print(sekil3_lr) # 800x600

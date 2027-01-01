@@ -1,4 +1,4 @@
-# Tezdeki Şekil 2'nin Çizdirilmesi (Mantel-Haenszel DMF Yöntemi)
+# Tezdeki Şekil 4'ün Çizdirilmesi (Mantel-Haenszel DMF Yöntemi)
 
 library(ggplot2)
 library(grid)
@@ -116,7 +116,7 @@ ok_birles_6 <- data.frame(
 )
 
 # 5. Diyagramı Çizdirme
-p_sekil2 <- ggplot() +
+sekil4_mh <- ggplot() +
   # Gölge
   geom_polygon(
     data = golge_df,
@@ -256,4 +256,4 @@ p_sekil2 <- ggplot() +
     plot.background = element_rect(fill = "white", colour = NA)
   )
 
-print(p_sekil2)
+print(sekil4_mh) #800x600
